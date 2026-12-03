@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HELYSAN | Catálogo al Mayor — Sabor y Tradición Marabina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #FAF7F2;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3ECE2;
+      --espresso: #2B1E16;
+      --espresso-soft: #5C4738;
+      --muted: #7C6A5B;
+      --gold: #C69C6D;
+      --gold-dark: #9E7446;
+      --border: #E7DDD0;
+      --whatsapp: #1D7A46;
+      --whatsapp-hover: #155E35;
+      --shadow-sm: 0 4px 16px rgba(43, 30, 22, 0.05);
+      --shadow-md: 0 12px 32px rgba(43, 30, 22, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--espresso);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-mini {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--espresso);
+    }
+
+    .brand-mini-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      line-height: 1.05;
+    }
+
+    .brand-mini-rif {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .cart-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--espresso);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cart-trigger:hover { background: #3D2B20; transform: translateY(-1px); }
+
+    .cart-badge {
+      background: var(--gold);
+      color: var(--espresso);
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 52px 20px 44px;
+      text-align: center;
+    }
+
+    .hero-inner { max-width: 780px; margin: 0 auto; }
+
+    .logo-lockup {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .logo-wordmark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.8rem, 7vw, 4.4rem);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      color: #111111;
+      line-height: 1;
+      padding-left: 0.24em;
+    }
+
+    .logo-rif {
+      align-self: flex-end;
+      margin-top: 6px;
+      font-size: clamp(0.72rem, 1.6vw, 0.86rem);
+      letter-spacing: 0.18em;
+      color: #222222;
+      font-weight: 500;
+    }
+
+    .logo-factory {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .hero-divider {
+      width: 64px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 24px;
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.65rem, 3.8vw, 2.35rem);
+      font-weight: 600;
+      color: var(--espresso);
+      line-height: 1.22;
+      margin-bottom: 14px;
+    }
+
+    .hero-subcopy {
+      font-size: clamp(1rem, 2vw, 1.12rem);
+      color: var(--espresso-soft);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .main-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 44px 20px 64px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      font-weight: 600;
+      color: var(--espresso);
+      line-height: 1.15;
+    }
+
+    .section-instructions {
+      color: var(--espresso-soft);
+      font-size: 0.98rem;
+      max-width: 720px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--espresso);
+      text-transform: uppercase;
+    }
+
+    .product-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .product-pack {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .product-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    .product-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      height: 42px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--espresso);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover { background: var(--bg-subtle); }
+
+    .qty-input {
+      width: 42px;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--espresso);
+      -moz-appearance: textfield;
+    }
+
+    .qty-input::-webkit-outer-spin-button,
+    .qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+    .add-btn {
+      flex: 1;
+      height: 42px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--espresso);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .add-btn:hover { background: #3D2B20; }
+    .add-btn:active { transform: scale(0.98); }
+    .add-btn.added { background: var(--whatsapp); }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 18, 12, 0.48);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 430px;
+      height: 100%;
+      background: var(--bg-surface);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 36px rgba(27, 18, 12, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cart-drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--espresso);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .cart-item-name { font-weight: 700; font-size: 0.94rem; color: var(--espresso); }
+    .cart-item-sub { font-size: 0.8rem; color: var(--muted); }
+
+    .remove-link {
+      border: none;
+      background: transparent;
+      color: #9E3B2B;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-item-subtotal { font-weight: 700; font-size: 0.95rem; color: var(--espresso); }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 20px 22px;
+      background: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--espresso);
+    }
+
+    .text-input:focus { outline: 2px solid var(--gold); border-color: var(--gold-dark); }
+
+    .field-error {
+      color: #A62B2B;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .field-error.visible { display: block; }
+
+    .total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-top: 4px;
+    }
+
+    .total-label { font-size: 0.95rem; font-weight: 600; color: var(--espresso-soft); }
+    .total-amount { font-size: 1.4rem; font-weight: 700; color: var(--espresso); }
+
+    .whatsapp-btn {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--whatsapp);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+
+    .whatsapp-btn:hover { background: var(--whatsapp-hover); }
+
+    .site-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 36px 20px 44px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .contact-link {
+      color: var(--espresso);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+    }
+
+    .contact-link:hover { color: var(--gold-dark); }
+
+    .dispatch-note {
+      margin-top: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--espresso-soft);
+      max-width: 620px;
+    }
+
+    @media (max-width: 520px) {
+      .topbar-inner { padding: 12px 16px; }
+      .hero { padding: 38px 16px 34px; }
+      .main-container { padding: 32px 16px 52px; }
+      .catalog-grid { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; }
+      .product-body { padding: 14px; gap: 12px; }
+      .product-name { font-size: 1.15rem; }
+      .product-actions { flex-direction: column; align-items: stretch; }
+      .qty-control { justify-content: space-between; width: 100%; }
+      .qty-input { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-mini">
+        <span class="brand-mini-name">HELYSAN</span>
+        <span class="brand-mini-rif">RIF. J502154183</span>
+      </a>
+      <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Abrir carrito de pedido">
+        <span>Mi Pedido</span>
+        <span class="cart-badge" id="cartCountBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="logo-lockup" aria-label="HELYSAN RIF. J502154183 Fábrica de galletas">
+        <span class="logo-wordmark">HELYSAN</span>
+        <span class="logo-rif">RIF. J502154183</span>
+        <span class="logo-factory">Fábrica de galletas</span>
+      </div>
+      <div class="hero-divider"></div>
+      <h1 class="hero-tagline">Sabor y tradición marabina que impulsa tu negocio</h1>
+      <p class="hero-subcopy">Abastecemos bodegas, minimarkets, panaderías y tiendas. Sé nuestro próximo aliado comercial</p>
+    </div>
+  </section>
+
+  <main class="main-container">
+    <section id="catalogo" aria-labelledby="catalogo-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="catalogo-heading">Catálogo</h2>
+        <p class="section-instructions">Selecciona los productos con la cantidad que deseas y agrégalos al carrito para que puedas enviarlo automáticamente a nuestro WhatsApp, en pocos minutos serás atendido</p>
+      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Tu Pedido</h2>
+      <button type="button" class="close-btn" id="closeCartBtn" aria-label="Cerrar carrito">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-footer">
+      <div>
+        <label for="customerNameInput" class="field-label">Nombre del negocio o del cliente</label>
+        <input
+          type="text"
+          id="customerNameInput"
+          class="text-input"
+          placeholder="Ej. Bodega La Chinita / María González"
+          autocomplete="organization"
+        />
+        <p class="field-error" id="nameError">Por favor indica el nombre de tu negocio o tu nombre antes de enviar el pedido.</p>
+      </div>
+      <div class="total-row">
+        <span class="total-label">Total estimado</span>
+        <span class="total-amount" id="cartTotalAmount">$0.00</span>
+      </div>
+      <button type="button" class="whatsapp-btn" id="sendWhatsAppBtn">Enviar pedido por WhatsApp</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="contact-links">
+        <a href="https://www.instagram.com/helysanjjca/" target="_blank" rel="noopener noreferrer" class="contact-link">Instagram: @helysanjjca</a>
+        <a href="mailto:helysanjjca@gmail.com" class="contact-link">Correo: helysanjjca@gmail.com</a>
+      </div>
+      <p class="dispatch-note">Realiza tu pedido y al día siguiente recibirás tu despacho y nota de entrega correspondiente</p>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "584146966837";
+
+    const PRODUCTS = [
+      {
+        id: "galletas-huevo-tradicional",
+        name: "GALLETAS DE HUEVO",
+        variant: "Tradicional",
+        presentation: "10 UNID",
+        price: 1.00,
+        image: "https://i.postimg.cc/qvDw05kt/1795707730261.jpg"
+      },
+      {
+        id: "galletas-huevo-marrones",
+        name: "GALLETAS DE HUEVO",
+        variant: "Marrones",
+        presentation: "10 UNID",
+        price: 1.00,
+        image: "https://i.postimg.cc/0NZt6yds/1795707793314.jpg"
+      },
+      {
+        id: "galletas-huevo-combinadas",
+        name: "GALLETAS DE HUEVO",
+        variant: "Combinadas",
+        presentation: "10 UNID",
+        price: 1.00,
+        image: "https://i.postimg.cc/d0nW7VmF/1795707857789.jpg"
+      },
+      {
+        id: "galletas-huevo-rosadas",
+        name: "GALLETAS DE HUEVO",
+        variant: "Rosadas",
+        presentation: "10 UNID",
+        price: 1.00,
+        image: "https://i.postimg.cc/W4S9D16j/1795707955242.jpg"
+      },
+      {
+        id: "yoyitos-guayaba",
+        name: "YOYITOS RELLENOS DE GUAYABA",
+        variant: "",
+        presentation: "8 PARES",
+        price: 1.20,
+        image: "https://i.postimg.cc/JhKTyzcV/IMG-20260907-WA0033.jpg"
+      },
+      {
+        id: "pasticas-guayaba",
+        name: "PASTICAS RELLENAS DE GUAYABA",
+        variant: "",
+        presentation: "5 PARES",
+        price: 1.20,
+        image: "https://i.postimg.cc/q7QmtvXM/IMG-20261126-WA0022.jpg"
+      },
+      {
+        id: "pan-guayaba-orejones",
+        name: "PAN DE GUAYABA (OREJONES)",
+        variant: "",
+        presentation: "10 UNID",
+        price: 2.00,
+        image: "https://i.postimg.cc/FKGPfHg7/1795710059227.jpg"
+      }
+    ];
+
+    const state = {
+      cart: [],
+      customerName: ""
+    };
+
+    const catalogGrid = document.getElementById("catalogGrid");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+    const cartCountBadge = document.getElementById("cartCountBadge");
+    const cartTotalAmount = document.getElementById("cartTotalAmount");
+    const customerNameInput = document.getElementById("customerNameInput");
+    const nameError = document.getElementById("nameError");
+    const sendWhatsAppBtn = document.getElementById("sendWhatsAppBtn");
+
+    function formatMoney(value) {
+      return `$${Number(value).toFixed(2)}`;
+    }
+
+    function getProductDisplayLabel(product) {
+      return product.variant ? `${product.name} (${product.variant})` : product.name;
+    }
+
+    function renderCatalog() {
+      catalogGrid.innerHTML = "";
+      PRODUCTS.forEach((product) => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+
+        const subtitleText = product.variant
+          ? `${product.presentation} - ${product.variant}`
+          : product.presentation;
+
+        card.innerHTML = `
+          <div class="product-media">
+            <img src="${product.image}" alt="${getProductDisplayLabel(product)}" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <div>
+              <h3 class="product-name">${product.name}</h3>
+              <div class="product-meta">
+                <span class="product-pack">${subtitleText}</span>
+                <span class="product-price">${formatMoney(product.price)}</span>
+              </div>
+            </div>
+            <div class="product-actions">
+              <div class="qty-control">
+                <button type="button" class="qty-btn minus" aria-label="Disminuir cantidad">&minus;</button>
+                <input type="number" class="qty-input" value="1" min="1" max="999" aria-label="Cantidad de ${getProductDisplayLabel(product)}" />
+                <button type="button" class="qty-btn plus" aria-label="Aumentar cantidad">&plus;</button>
+              </div>
+              <button type="button" class="add-btn">Agregar</button>
+            </div>
+          </div>
+        `;
+
+        const minusBtn = card.querySelector(".minus");
+        const plusBtn = card.querySelector(".plus");
+        const qtyInput = card.querySelector(".qty-input");
+        const addBtn = card.querySelector(".add-btn");
+
+        minusBtn.addEventListener("click", () => {
+          const current = parseInt(qtyInput.value, 10) || 1;
+          if (current > 1) qtyInput.value = current - 1;
+        });
+
+        plusBtn.addEventListener("click", () => {
+          const current = parseInt(qtyInput.value, 10) || 1;
+          qtyInput.value = Math.min(999, current + 1);
+        });
+
+        qtyInput.addEventListener("change", () => {
+          const val = parseInt(qtyInput.value, 10);
+          qtyInput.value = !val || val < 1 ? 1 : Math.min(999, val);
+        });
+
+        addBtn.addEventListener("click", () => {
+          const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+          addToCart(product.id, qty);
+          qtyInput.value = 1;
+
+          const originalText = addBtn.textContent;
+          addBtn.textContent = "Agregado";
+          addBtn.classList.add("added");
+          setTimeout(() => {
+            addBtn.textContent = originalText;
+            addBtn.classList.remove("added");
+          }, 900);
+        });
+
+        catalogGrid.appendChild(card);
+      });
+    }
+
+    function addToCart(productId, qty) {
+      const existing = state.cart.find((item) => item.productId === productId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({ productId, qty });
+      }
+      renderCart();
+    }
+
+    function updateCartItemQty(productId, newQty) {
+      if (newQty <= 0) {
+        state.cart = state.cart.filter((item) => item.productId !== productId);
+      } else {
+        const target = state.cart.find((item) => item.productId === productId);
+        if (target) target.qty = Math.min(999, newQty);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalUnits = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      cartCountBadge.textContent = totalUnits;
+
+      if (state.cart.length === 0) {
+        cartItemsContainer.innerHTML = `<div class="empty-cart">Tu carrito está vacío. Agrega productos del catálogo para armar tu pedido.</div>`;
+        cartTotalAmount.textContent = formatMoney(0);
+        return;
+      }
+
+      let grandTotal = 0;
+      cartItemsContainer.innerHTML = "";
+
+      state.cart.forEach((item) => {
+        const product = PRODUCTS.find((p) => p.id === item.productId);
+        if (!product) return;
+
+        const subtotal = product.price * item.qty;
+        grandTotal += subtotal;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div class="cart-item-top">
+            <div>
+              <div class="cart-item-name">${getProductDisplayLabel(product)}</div>
+              <div class="cart-item-sub">${product.presentation} &middot; ${formatMoney(product.price)} c/u</div>
+            </div>
+            <button type="button" class="remove-link">Quitar</button>
+          </div>
+          <div class="cart-item-bottom">
+            <div class="qty-control" style="height: 34px;">
+              <button type="button" class="qty-btn dec" style="width: 28px;">&minus;</button>
+              <span class="qty-input" style="width: 34px; line-height: 34px; font-size: 0.88rem;">${item.qty}</span>
+              <button type="button" class="qty-btn inc" style="width: 28px;">&plus;</button>
+            </div>
+            <span class="cart-item-subtotal">${formatMoney(subtotal)}</span>
+          </div>
+        `;
+
+        row.querySelector(".remove-link").addEventListener("click", () => updateCartItemQty(product.id, 0));
+        row.querySelector(".dec").addEventListener("click", () => updateCartItemQty(product.id, item.qty - 1));
+        row.querySelector(".inc").addEventListener("click", () => updateCartItemQty(product.id, item.qty + 1));
+
+        cartItemsContainer.appendChild(row);
+      });
+
+      cartTotalAmount.textContent = formatMoney(grandTotal);
+    }
+
+    function openCart() {
+      cartDrawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function buildWhatsAppMessage(customerName) {
+      const lines = ["Pedido nuevo en Helysan", ""];
+      lines.push(`Cliente / Negocio: ${customerName}`);
+      lines.push("Detalle del pedido:");
+
+      let total = 0;
+      state.cart.forEach((item) => {
+        const product = PRODUCTS.find((p) => p.id === item.productId);
+        if (!product) return;
+        const subtotal = product.price * item.qty;
+        total += subtotal;
+        lines.push(`- ${getProductDisplayLabel(product)} (${product.presentation}) x ${item.qty} = ${formatMoney(subtotal)}`);
+      });
+
+      lines.push("");
+      lines.push(`Total estimado: ${formatMoney(total)}`);
+      return lines.join("
+");
+    }
+
+    openCartBtn.addEventListener("click", openCart);
+    closeCartBtn.addEventListener("click", closeCart);
+    drawerBackdrop.addEventListener("click", closeCart);
+
+    customerNameInput.addEventListener("input", () => {
+      state.customerName = customerNameInput.value;
+      if (state.customerName.trim()) {
+        nameError.classList.remove("visible");
+      }
+    });
+
+    sendWhatsAppBtn.addEventListener("click", () => {
+      const nameValue = customerNameInput.value.trim();
+
+      if (!nameValue) {
+        nameError.textContent = "Por favor indica el nombre de tu negocio o tu nombre antes de enviar el pedido.";
+        nameError.classList.add("visible");
+        customerNameInput.focus();
+        return;
+      }
+
+      if (state.cart.length === 0) {
+        nameError.textContent = "Tu carrito está vacío. Agrega al menos un producto antes de enviar.";
+        nameError.classList.add("visible");
+        return;
+      }
+
+      nameError.classList.remove("visible");
+      const message = buildWhatsAppMessage(nameValue);
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    renderCatalog();
+    renderCart();
+  </script>
+</body>
+</html>
